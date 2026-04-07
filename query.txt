@@ -1,0 +1,59 @@
+select *from ACCT_Voucher_Types
+
+select *from ACCT_Voucher_Master
+
+select *from ACCT_Voucher_Child
+
+select *from ACCT_ChartOfAccount
+
+select Account_Code from ACCT_Voucher_Child
+
+select Account_Code from ACCT_ChartOfAccount
+
+SELECT * 
+FROM ACCT_Voucher_Master 
+INNER JOIN ACCT_Voucher_Child 
+ON ACCT_Voucher_Master.Voucher_No = ACCT_Voucher_Child.Voucher_No;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SELECT  ACCT_Voucher_Child.Voucher_No,  ACCT_Voucher_Child.Voucher_Type,  ACCT_Voucher_Child.Site,  ACCT_Voucher_Child.Voucher_Month,  ACCT_Voucher_Types.Voucher_Description, 
+                          ACCT_Voucher_Types.Category,  ACCT_Voucher_Master.Voucher_Date,  ACCT_Voucher_Master.Payment_DueDate,  ACCT_Voucher_Master.Remarks,  ACCT_Voucher_Master.Checked, 
+                          ACCT_Voucher_Master.Checked_By,  ACCT_Voucher_Master.Checked_Time,  ACCT_Voucher_Master.Approved,  ACCT_Voucher_Master.Approved_By,  ACCT_Voucher_Master.Approved_Time, 
+                          ACCT_Voucher_Master.Entery_Time,  ACCT_Voucher_Master.Edit_Time,  ACCT_Voucher_Master.Enter_By,  ACCT_Voucher_Master.Edit_By,  ACCT_View_CharOfAccount.Main_Account, 
+                          ACCT_View_CharOfAccount.Main_Description,  ACCT_View_CharOfAccount.Submain_Account,  ACCT_View_CharOfAccount.Submain_Description,  ACCT_View_CharOfAccount.Control_Account, 
+                          ACCT_View_CharOfAccount.Control_Description,  ACCT_Voucher_Child.Account_Code,  ACCT_View_CharOfAccount.Account_Name,  ACCT_View_CharOfAccount.Carry_Forward, 
+                          ACCT_View_CharOfAccount.Payable,  ACCT_View_CharOfAccount.Contact_Person,  ACCT_View_CharOfAccount.Address,  ACCT_View_CharOfAccount.Phone,  ACCT_View_CharOfAccount.Mobile_No, 
+                          ACCT_View_CharOfAccount.Fax,  ACCT_View_CharOfAccount.Email,  ACCT_View_CharOfAccount.STN,  ACCT_View_CharOfAccount.CNIC,  ACCT_View_CharOfAccount.NTN, 
+                          ACCT_View_CharOfAccount.City_ID,  ACCT_View_CharOfAccount.City_Name,  ACCT_Voucher_Child.Narration,  ACCT_Voucher_Child.Debit,  ACCT_Voucher_Child.Credit,  ACCT_Voucher_Child.Cheque_No, 
+                          ACCT_Voucher_Child.Cheque_Date,  ACCT_Voucher_Child.Mark,  ACCT_Voucher_Child.Serial_No,  ACCT_Voucher_Child.Record_No,  ACCT_View_CharOfAccount.Bank_Code, 
+                          ACCT_View_CharOfAccount.Cash_Code,  ACCT_Voucher_Master.WorkOrder_No,  ACCT_Voucher_Master.Unit,  ACCT_Voucher_Master.PDC_Voucher,  ACCT_Voucher_Child.Vendor_Code, 
+                          ACCT_Voucher_Child.Bank_Reconciliation,  ACCT_Voucher_Child.Reconciliation_Date,  ACCT_View_CharOfAccount.Profit_Loss,  ACCT_View_CharOfAccount.Balance_Sheet, 
+                          ACCT_View_CharOfAccount.IncomeTax_Status,  ACCT_View_CharOfAccount.IncomeTax_Percent,  ACCT_View_CharOfAccount.Receivable,  ACCT_View_CharOfAccount.Budget, 
+                          ACCT_View_CharOfAccount.Status,  ACCT_Voucher_Child.Credit_Status,  ACCT_Voucher_Child.Invoice_No
+FROM   ACCT_Voucher_Master INNER JOIN
+                          ACCT_Voucher_Child ON  ACCT_Voucher_Master.Voucher_No =  ACCT_Voucher_Child.Voucher_No AND  ACCT_Voucher_Master.Voucher_Type =  ACCT_Voucher_Child.Voucher_Type AND 
+                          ACCT_Voucher_Master.Site =  ACCT_Voucher_Child.Site AND  ACCT_Voucher_Master.Voucher_Month =  ACCT_Voucher_Child.Voucher_Month left JOIN
+                          ACCT_View_CharOfAccount ON  ACCT_Voucher_Child.Account_Code =  ACCT_View_CharOfAccount.Account_Code AND  ACCT_Voucher_Child.Site =  ACCT_View_CharOfAccount.Site LEFT OUTER JOIN
+                          ACCT_Voucher_Types ON  ACCT_Voucher_Master.Site =  ACCT_Voucher_Types.Site AND  ACCT_Voucher_Master.Voucher_Type =  ACCT_Voucher_Types.Voucher_Type
+						  
+SELECT *
+FROM ACCT_Voucher_Master AS vm
+INNER JOIN ACCT_Voucher_Child AS vc ON vm.Voucher_No = vc.Voucher_No;
+
+
+

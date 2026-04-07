@@ -1,0 +1,161 @@
+.center {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.data-\[state\=checked\]\:bg-primary[data-state="checked"] {
+  background-color: hsl(222.2deg 70.75% 44.82%);
+}
+
+main {
+  flex-grow: 1;
+  overflow-y: auto;
+  /* Enable scrolling in the main content area */
+  height: 100vh;
+  /* Ensure the main content area takes the full viewport height */
+  padding: 20px;
+}
+
+.transition-margin-left {
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+/*Checkboxes styles*/
+.boxes input[type="checkbox"] {
+  display: none;
+}
+
+.boxes input[type="checkbox"]+label {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+.boxes input[type="checkbox"]+label:last-child {
+  margin-bottom: 0;
+}
+
+.boxes input[type="checkbox"]+label:before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 20px;
+  border: 1px solid rgb(30 64 175);
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: .6;
+  -webkit-transition: all .12s, border-color .08s;
+  transition: all .12s, border-color .08s;
+}
+
+.boxes input[type="checkbox"]:checked+label:before {
+  width: 8px;
+  top: -5px;
+  left: 5px;
+  border-radius: 0;
+  opacity: 1;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+
+
+.vertical-tree ul {
+  padding-left: 30px;
+}
+
+.vertical-tree li {
+  margin: 0px 0;
+  list-style-type: none;
+  position: relative;
+  padding: 20px 5px 0px 5px;
+}
+
+.vertical-tree li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  right: auto;
+  left: -20px;
+  border-left: 2px solid #ccc;
+  bottom: 50px;
+}
+
+.vertical-tree li::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  width: 25px;
+  height: 20px;
+  right: auto;
+  left: -20px;
+  border-top: 2px solid #ccc;
+}
+
+.vertical-tree li a {
+  display: inline-block;
+  padding: 8px 30px;
+  text-decoration: none;
+  background-color: #e1eafc;
+  color: #5a8dee;
+  border: 1px solid #e1eafc;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.vertical-tree>ul>li::before,
+.vertical-tree>ul>li::after {
+  border: 0;
+}
+
+.vertical-tree li:last-child::before {
+  height: 34px;
+}
+
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #EAF1F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D1D5DB;
+  border-radius: 6px;
+  border: 2px solid #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #96b6d4;
+}
+
+/* #1E40AF; */
+
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker-popper {
+  z-index: 9999 !important;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
